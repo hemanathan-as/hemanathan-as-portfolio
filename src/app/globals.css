@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light dark;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Light & Dark palette primitives */
+  --bg-light: #fcf9f2;
+  --bg-dark: #12110f;
+  --surface-light: #f6f1e4;
+  --surface-dark: #1b1916;
+  --ink-light: #161513;
+  --ink-dark: #f5f0e6;
+  --muted-light: #5c564d;
+  --muted-dark: #b3aa9c;
+  --border-light: #dfd7c6;
+  --border-dark: #2e2a24;
+  --pill-light: #efe8d8;
+  --pill-dark: #26221d;
+  --band-1-light: #fcf9f2;
+  --band-2-light: #f6f0e1;
+  --band-3-light: #efe6d1;
+  --band-4-light: #e8ddc2;
+  --band-1-dark: #12110f;
+  --band-2-dark: #171512;
+  --band-3-dark: #1d1a16;
+  --band-4-dark: #231f1a;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Semantic tokens with prefers-color-scheme fallback */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --grid-border: var(--border-light);
+  --pill-bg: var(--pill-light);
+  --band-1: var(--band-1-light);
+  --band-2: var(--band-2-light);
+  --band-3: var(--band-3-light);
+  --band-4: var(--band-4-light);
+  --accent: #f3b340;
+  --accent-hover: #e5a32d;
+  --accent-ink: #141311;
+  --badge-bg: #161513;
+  --badge-ink: #fcf9f2;
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --grid-border: var(--border-dark);
+    --pill-bg: var(--pill-dark);
+    --band-1: var(--band-1-dark);
+    --band-2: var(--band-2-dark);
+    --band-3: var(--band-3-dark);
+    --band-4: var(--band-4-dark);
   }
 }
 
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --grid-border: light-dark(var(--border-light), var(--border-dark));
+    --pill-bg: light-dark(var(--pill-light), var(--pill-dark));
+    --band-1: light-dark(var(--band-1-light), var(--band-1-dark));
+    --band-2: light-dark(var(--band-2-light), var(--band-2-dark));
+    --band-3: light-dark(var(--band-3-light), var(--band-3-dark));
+    --band-4: light-dark(var(--band-4-light), var(--band-4-dark));
+  }
+}
+
+/* Reflect manual <meta name="color-scheme"> override in CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --ink: var(--ink-dark);
+  --muted: var(--muted-dark);
+  --grid-border: var(--border-dark);
+  --pill-bg: var(--pill-dark);
+  --band-1: var(--band-1-dark);
+  --band-2: var(--band-2-dark);
+  --band-3: var(--band-3-dark);
+  --band-4: var(--band-4-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --grid-border: var(--border-light);
+  --pill-bg: var(--pill-light);
+  --band-1: var(--band-1-light);
+  --band-2: var(--band-2-light);
+  --band-3: var(--band-3-light);
+  --band-4: var(--band-4-light);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-display: var(--font-display);
+  --font-brand: var(--font-brand);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.hero-type-container {
+  container-type: inline-size;
+}
+
+.hero-display-title {
+  font-size: clamp(2.1rem, 0.7rem + 7.2vw, 5.15rem);
+}
+
+@supports (font-size: 1cqi) {
+  .hero-display-title {
+    font-size: clamp(2.1rem, 0.7rem + 8.4cqi, 5.15rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-spin {
+    animation: none;
+  }
+}
+
+/* Theme toggle icon visibility controlled without JS flicker */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-sun {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-moon {
+  display: inline-flex;
 }
