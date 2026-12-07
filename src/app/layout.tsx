@@ -5,6 +5,13 @@ import {
   Plus_Jakarta_Sans,
   Syne,
 } from "next/font/google";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  PERSON_NAME,
+} from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -32,9 +39,63 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hemanathan A S — Full Stack Developer (MERN Stack & AI)",
-  description:
-    "Full Stack Developer specializing in the MERN Stack, TypeScript, React 19, Next.js 16, Python/FastAPI, and multi-LLM workflows across scalable AI-powered EdTech, talent-assessment, and ERP SaaS platforms.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${PERSON_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: PERSON_NAME, url: SITE_URL }],
+  creator: PERSON_NAME,
+  publisher: PERSON_NAME,
+  category: "technology",
+  keywords: [
+    "Hemanathan A S",
+    "Full Stack Developer",
+    "MERN Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "PostgreSQL",
+    "Python FastAPI",
+    "LangGraph",
+    "RAG",
+    "LiveKit WebRTC",
+    "AI SaaS Engineer",
+    "Chennai",
+    "Tamil Nadu",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "profile",
+    locale: "en_IN",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 const themeInitScript = `

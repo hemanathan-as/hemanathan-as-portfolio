@@ -643,17 +643,6 @@ export function SiteFooter() {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </li>
-            <li>
-              <a
-                href="https://hemanathan.space/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-opacity hover:opacity-75"
-              >
-                <span>hemanathan.space</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </li>
           </ul>
         </div>
 

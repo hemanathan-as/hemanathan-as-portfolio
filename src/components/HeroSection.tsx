@@ -201,7 +201,7 @@ export function HeroSection() {
                 unoptimized
                 preload={true}
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 290px, (max-width: 1279px) 350px, 410px"
-                className="object-cover object-top grayscale contrast-[1.08] transition-all duration-700 hover:grayscale-0"
+                className="object-cover object-top"
               />
 
               {/* Rotating Circular Stamp Badge */}
